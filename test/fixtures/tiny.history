@@ -1,0 +1,13 @@
+1 GPU found.
+[0;32m0) Simulation 0 runs: robot_0001.vxd.
+[0m
+{{{setting}}}<rescale>0.001</rescale>
+{{{setting}}}<matcolor><id>1</id><r>0.00</r><g>0.90</g><b>0.90</b><a>0.90</a></matcolor>
+{{{setting}}}<matcolor><id>2</id><r>0.90</r><g>0.00</g><b>0.00</b><a>0.95</a></matcolor>
+
+{{{setting}}}<voxel_size>0.02</voxel_size>
+real_stepsize: 42 ; recommendedTimeStep 0.000265 .
+<<<Step0 Time:0.0005>>>10.0,0.0,-0.0,0.0,0.00,0.00,0.00,-10.0,-10.0,-10.0,10.0,10.0,10.0,1,0.0,;30.0,0.0,0.0,90.0,0.00,0.00,2.00,-10.0,-10.0,-10.0,10.0,10.0,10.0,2,0.5,<<<>>>
+some noise ; with, commas
+<<<Step7 Time:0.0105>>>11.0,0.0,1.0,90.0,0.00,0.00,1.00,-10.0,-10.0,-10.0,12.0,10.0,5.0,1,0.0,;|0,1,;<<<>>>
+<<<Step9 Time:0.02>>><<<>>>

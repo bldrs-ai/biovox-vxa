@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- hand-made fixture, 3 x 2 x 2 -->
+<VXA Version="1.0">
+<Simulator><Integration><Integrator>0</Integrator></Integration></Simulator>
+<VXC Version="0.93">
+<Lattice>
+<Lattice_Dim>0.5</Lattice_Dim>
+<X_Dim_Adj>1</X_Dim_Adj>
+<Y_Dim_Adj>1</Y_Dim_Adj>
+<Z_Dim_Adj>1</Z_Dim_Adj>
+<X_Line_Offset>0</X_Line_Offset>
+<Y_Line_Offset>0</Y_Line_Offset>
+<X_Layer_Offset>0</X_Layer_Offset>
+<Y_Layer_Offset>0</Y_Layer_Offset>
+</Lattice>
+<Palette>
+<Material ID="1">
+<Name>Soft &amp; Passive</Name>
+<Display><Red>0</Red><Green>1</Green><Blue>1</Blue><Alpha>1</Alpha></Display>
+<Mechanical><CTE>0</CTE></Mechanical>
+</Material>
+<Material ID="3">
+<Name>Active+</Name>
+<Display><Red>1</Red><Green>0</Green><Blue>0</Blue><Alpha>0.5</Alpha></Display>
+<Mechanical><CTE>0.01</CTE><Cilia>2.5</Cilia></Mechanical>
+</Material>
+<Material ID="7">
+<Name>Hard</Name>
+<Display><Red>0</Red><Green>0</Green><Blue>1</Blue></Display>
+<Mechanical><CTE>-0.01</CTE></Mechanical>
+</Material>
+</Palette>
+<Structure Compression="ASCII_READABLE">
+<X_Voxels>3</X_Voxels>
+<Y_Voxels>2</Y_Voxels>
+<Z_Voxels>2</Z_Voxels>
+<Data>
+<Layer><![CDATA[130000]]></Layer>
+<Layer><![CDATA[000007]]></Layer>
+</Data>
+<PhaseOffset>
+<Layer><![CDATA[0.0, 0.1, 0.2, 0.3, 0.4, 0.5]]></Layer>
+<Layer><![CDATA[-1, -0.9, -0.8, -0.7, -0.6, -0.5]]></Layer>
+</PhaseOffset>
+</Structure>
+</VXC>
+</VXA>
