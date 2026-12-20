@@ -14,11 +14,14 @@
  *   0-2 position, 3 angle (degrees), 4-6 rotation axis, 7-9 nnn corner,
  *   10-12 ppp corner, 13 material id, 14 local signal.
  * Positions and corners are multiplied by `rescale` to give metres. Scale per
- * axis is (ppp - nnn) * rescale / voxel_size. Rotation is [ax, ay, az, angle]
- * with the angle in radians; a zero axis (an unrotated voxel) becomes
- * [0, 0, 1, 0]. Frames are timed by `Time`, not the step number. The optional
+ * axis is (ppp - nnn) * rescale / voxel_size. Rotation is a unit quaternion
+ * [x, y, z, w], converted once here from voxcraft's angle in degrees and
+ * axis; a zero axis or zero angle (an unrotated voxel) is the identity
+ * [0, 0, 0, 1]. Colours (`matColors`) are sRGB display values, as in voxgrid. Frames are timed by `Time`, not the step number. The optional
  * '|' link section after the records is ignored.
  */
+
+import {quatFromAxisAngle} from '@bldrs-ai/voxgrid'
 
 const SETTING = '{{{setting}}}'
 
@@ -132,15 +135,7 @@ export class HistoryParser {
       const ax = v[4]
       const ay = v[5]
       const az = v[6]
-      const al = Math.hypot(ax, ay, az)
-      if (al > 0) {
-        rotation[r * 4] = ax / al
-        rotation[r * 4 + 1] = ay / al
-        rotation[r * 4 + 2] = az / al
-        rotation[r * 4 + 3] = v[3] * DEG
-      } else {
-        rotation[r * 4 + 2] = 1
-      }
+      rotation.set(quatFromAxisAngle([ax, ay, az], v[3] * DEG), r * 4)
       scale[r * 3] = (v[10] - v[7]) * k
       scale[r * 3 + 1] = (v[11] - v[8]) * k
       scale[r * 3 + 2] = (v[12] - v[9]) * k

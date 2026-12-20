@@ -20,7 +20,7 @@ test('frames: noise skipped, times (not steps), per-frame counts', (t) => {
   t.assert.deepEqual(frames.map((f) => f.materials.length), [2, 1, 0])
 })
 
-test('records: rescale to metres, scale from corners, axis-angle in radians', (t) => {
+test('records: rescale to metres, scale from corners, quaternions', (t) => {
   const f = parseHistory(text).instanceTrack.frames[0]
   t.assert.ok(f.materials instanceof Uint8Array)
   t.assert.deepEqual([...f.materials], [1, 2])
@@ -29,10 +29,12 @@ test('records: rescale to metres, scale from corners, axis-angle in radians', (t
   close(t, f.position[3], 0.03)
   // scale = (10 - -10) * 0.001 / 0.02 = 1
   t.assert.deepEqual([...f.scale], [1, 1, 1, 1, 1, 1])
-  // first voxel: angle 0, zero axis -> [0,0,1,0]; second: 90 degrees about +z (axis normalised from (0,0,2))
-  t.assert.deepEqual([...f.rotation.slice(0, 4)], [0, 0, 1, 0])
-  close(t, f.rotation[6], 1)
-  close(t, f.rotation[7], Math.PI / 2)
+  // first voxel: angle 0, zero axis -> identity; second: 90 degrees about +z (axis normalised from (0,0,2))
+  t.assert.deepEqual([...f.rotation.slice(0, 4)], [0, 0, 0, 1])
+  close(t, f.rotation[4], 0)
+  close(t, f.rotation[5], 0)
+  close(t, f.rotation[6], Math.SQRT1_2)
+  close(t, f.rotation[7], Math.SQRT1_2)
 })
 
 test('anisotropic scale and the link section are handled', (t) => {

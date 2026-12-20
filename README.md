@@ -36,7 +36,10 @@ grid.instanceTrack = instanceTrack                // frames of per-instance list
 
 Reads the `{{{setting}}}` lines and `<<<StepN Time:t>>>` frames, skipping
 anything else. File values times `rescale` are metres; scale per axis is
-`(ppp - nnn) * rescale / voxel_size`; rotation is `[axis xyz, angle rad]`.
+`(ppp - nnn) * rescale / voxel_size`; rotation is a unit quaternion `[x, y, z, w]`, converted once at parse time
+from voxcraft's angle in degrees and axis (a zero axis or zero angle is the
+identity `[0, 0, 0, 1]`). Material colours are sRGB display values, as
+in voxgrid (see its README for the three.js conversion).
 Frames are timed by `Time`. A `|` link section after the records is ignored.
 `HistoryParser.pushLine(line)` is the streaming core (`onFrame`,
 `keepFrames: false` keep memory flat).
