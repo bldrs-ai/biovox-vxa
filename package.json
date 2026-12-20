@@ -1,0 +1,13 @@
+{
+  "name": "biovox-vxa",
+  "version": "0.1.0",
+  "description": "Read Voxelyze/VoxCad .vxa files and voxcraft-sim .history files into @bldrs-ai/voxgrid grids",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "main": "./src/index.js",
+  "exports": {".": "./src/index.js"},
+  "dependencies": {"@bldrs-ai/voxgrid": "github:bldrs-ai/voxgrid#v0-grid-type"},
+  "engines": {"node": ">=18"},
+  "scripts": {"test": "node --test"}
+}
